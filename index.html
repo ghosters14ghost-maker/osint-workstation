@@ -214,6 +214,17 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+    supabaseClient
+  .from("projects")
+  .select("id")
+  .limit(1)
+  .then(({ data, error }) => {
+    if (error) {
+      alert("Ошибка Supabase: " + error.message);
+    } else {
+      alert("Supabase подключён! База отвечает.");
+    }
+  });
 const saveData = (key,data) => localStorage.setItem(key,JSON.stringify(data));
 
 let projects=getData("ow_projects");
