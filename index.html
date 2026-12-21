@@ -202,8 +202,18 @@ footer{color:var(--muted);font-size:12px;padding:22px;text-align:center}
 
 <footer>OSINT Workstation • Public information research</footer>
 
-<script>
-const getData = key => JSON.parse(localStorage.getItem(key)||"[]");
+<script
+  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://ivxzxlxhootscogtrvny.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_-H442Jy5OvrFaxCSR2yxug_I542Fgg4";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 const saveData = (key,data) => localStorage.setItem(key,JSON.stringify(data));
 
 let projects=getData("ow_projects");
